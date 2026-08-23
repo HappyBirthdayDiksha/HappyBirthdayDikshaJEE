@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Happy Birthday Diksha 🌸</title>
+<style>
+:root{--pink:#d95b8c;--muted:#765f69;--ink:#4d3741}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);
+background:radial-gradient(circle at 7% 5%,#ffd9e7 0,transparent 30%),radial-gradient(circle at 95% 90%,#e5ddff 0,transparent 35%),linear-gradient(135deg,#fff8fb,#fbf5ff)}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:40}
+.app{height:100vh;max-width:700px;margin:auto;position:relative}
+.dots{position:fixed;top:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:50}
+.dot{width:9px;height:9px;border-radius:50%;background:#d7bec8}.dot.on{background:var(--pink);box-shadow:0 0 14px #d95b8c88}
+.page{position:absolute;inset:0;padding:44px 14px 16px;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(25px) scale(.985);transition:.5s}
+.page.on{opacity:1;visibility:visible;transform:none}
+.card{width:100%;max-height:92vh;overflow:auto;scrollbar-width:none;padding:29px 21px;border:1px solid #ebc0d1;border-radius:30px;background:rgba(255,254,255,.95);box-shadow:0 28px 90px rgba(165,77,112,.16);text-align:center}
+.card::-webkit-scrollbar{display:none}
+.emoji{font-size:44px;margin:5px 0 9px}
+h1,h2{font-weight:900;letter-spacing:-1.5px;margin:0}
+h1{font-size:clamp(43px,10vw,61px);line-height:.98}
+h2{font-size:clamp(32px,7.5vw,46px);line-height:1.05}
+.pink{color:var(--pink)}
+p{font-size:18px;line-height:1.72;color:var(--muted);margin:20px 0}
+.big{font-size:20px;line-height:1.82}
+.btn{border:0;background:none;color:#c84f7e;font-size:21px;font-weight:900;text-decoration:underline;text-underline-offset:7px;cursor:pointer;margin-top:12px}
+.wow{margin:20px auto;width:min(100%,560px);min-height:290px;position:relative;border-radius:25px;background:radial-gradient(circle at 50% 40%,#fff0f7 0,#fff9fc 45%,#f7efff 100%);border:1px dashed #e6b6c8;overflow:hidden}
+.centerName{position:absolute;inset:0;display:grid;place-items:center;font-family:Georgia,serif;font-size:clamp(40px,11vw,70px);color:var(--pink);font-weight:900}
+.flower,.star{position:absolute;animation:float 4.5s ease-in-out infinite}
+.star{color:#d75c8b;animation:twinkle 1.7s ease-in-out infinite alternate}
+.f1{left:10%;top:17%;font-size:27px}.f2{right:11%;top:22%;font-size:30px}.f3{left:18%;bottom:15%;font-size:25px}.f4{right:16%;bottom:14%;font-size:27px}.f5{left:44%;top:10%;font-size:20px}.f6{right:42%;bottom:8%;font-size:22px}
+@keyframes float{50%{transform:translateY(-12px) rotate(7deg)}}@keyframes twinkle{from{opacity:.25;transform:scale(.75)}to{opacity:1;transform:scale(1.15)}}
+.finalEmoji{font-size:58px}
+.signature{margin-top:23px;padding-top:16px;border-top:1px solid #efd9e1;color:#a78d98;font-size:12px}
+.balloon,.floatingFlower,.floatingStar{position:absolute;bottom:-90px;font-size:40px;animation:rise linear forwards}
+.floatingFlower,.floatingStar{bottom:-60px}.floatingStar{color:#d45b8c}
+@keyframes rise{to{transform:translateY(-120vh) translateX(var(--drift)) rotate(var(--rot));opacity:.95}}
+.spark{position:fixed;font-size:22px;pointer-events:none;z-index:45;animation:spark .85s ease-out forwards}
+@keyframes spark{0%{opacity:0;transform:scale(.3)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.2)}}
+.nav{position:fixed;top:50%;transform:translateY(-50%);z-index:55;width:38px;height:38px;border-radius:50%;border:1px solid #e4b6c9;background:#fff9fcdd;color:#c64f7d;font-size:22px;cursor:pointer}
+.prev{left:max(4px,calc(50% - 366px))}.next{right:max(4px,calc(50% - 366px))}
+#songStatus{font-size:12px;color:#9a858f;margin-top:14px}
+@keyframes bob{50%{transform:translateY(-9px)}}
+@media(max-width:440px){.page{padding:42px 10px 14px}.card{padding:25px 18px}.nav{width:34px;height:34px}}
+</style>
+</head>
+<body>
+<div id="fx"></div>
+<div class="app">
+  <div class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span></div>
+  <button class="nav prev" onclick="go(cur-1)">‹</button>
+  <button class="nav next" onclick="go(cur+1)">›</button>
+
+  <!-- PAGE 1: only birthday + clickable balloon -->
+  <section class="page on" id="p1">
+    <div class="card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:70vh">
+      <div class="emoji">🎂 ✨</div>
+      <h1>HAPPY BIRTHDAY<br><span class="pink">DIKSHA!</span></h1>
+      <p style="font-size:18px"><b>Click the balloon 🎈</b></p>
+      <button onclick="openSurprise()" aria-label="Click the balloon"
+        style="border:0;background:none;font-size:82px;cursor:pointer;animation:bob 2.2s ease-in-out infinite;filter:drop-shadow(0 12px 12px #c85a8526)">
+        🎈
+      </button>
+    </div>
+  </section>
+
+  <!-- PAGE 2: main birthday page -->
+  <section class="page" id="p2">
+    <div class="card">
+      <div class="emoji">🎂 ✨</div>
+      <h1>HAPPY<br>BIRTHDAY,<br><span class="pink">DIKSHA!</span></h1>
+      <p><b>Your energy enlightens every company you are part of.</b></p>
+
+      <div class="wow">
+        <div class="centerName">Diksha</div>
+        <div class="flower f1">🌹</div><div class="flower f2">🌷</div>
+        <div class="flower f3">🌼</div><div class="flower f4">🌺</div>
+        <div class="flower f5">💮</div><div class="flower f6">🌻</div>
+        <div class="star" style="left:30%;top:12%">✦</div>
+        <div class="star" style="right:27%;top:64%">✧</div>
+        <div class="star" style="left:70%;top:27%">✦</div>
+      </div>
+
+      <p>Happy birthday! Thank you for bringing so much positive energy wherever you go. Enjoy your day! 🌸</p>
+      <button class="btn" onclick="go(3);magic()">There's more →</button>
+    </div>
+  </section>
+
+  <!-- PAGE 3: final page, including one additional wish -->
+  <section class="page" id="p3">
+    <div class="card">
+      <div class="emoji finalEmoji">🌸 ⭐ 🎈</div>
+      <h1>HAPPY<br><span class="pink">BIRTHDAY AGAIN!</span></h1>
+
+      <p class="big">
+        May all your upcoming years be filled with happiness, beautiful moments,
+        success and lots of reasons to smile.
+      </p>
+
+      <p class="big">
+        May each new year bring you new opportunities, wonderful memories,
+        good people around you and many little reasons to be genuinely happy.
+      </p>
+
+      <p class="big"><b>Keep smiling, keep enjoying your day and keep being you.</b></p>
+      <p class="big"><b class="pink">Happy Birthday Again, Diksha! 🎂🌸</b></p>
+
+      <button class="btn" onclick="playSong()">Replay the birthday song ↻</button>
+      <div class="signature">A little birthday surprise from a friend ✨</div>
+      <div id="songStatus" style="display:none"></div>
+    </div>
+  </section>
+
+  <audio id="song" src="birthday_song.mp3" preload="auto"></audio>
+</div>
+
+<script>
+let cur=1;
+const dots=[...document.querySelectorAll('.dot')];
+
+function go(n){
+  if(n<1)n=3;if(n>3)n=1;
+  document.getElementById('p'+cur).classList.remove('on');
+  cur=n;
+  document.getElementById('p'+cur).classList.add('on');
+  dots.forEach((d,i)=>d.classList.toggle('on',i===cur-1));
+}
+
+function openSurprise(){
+  playSong();
+  magic();
+  go(2);
+}
+
+function magic(){
+  const fx=document.getElementById('fx');
+  for(let i=0;i<14;i++) setTimeout(()=>{
+    const s=document.createElement('div');
+    s.className='spark';
+    s.textContent=['✦','✧','🌸','✨'][Math.floor(Math.random()*4)];
+    s.style.left=(42+Math.random()*16)+'vw';
+    s.style.top=(34+Math.random()*22)+'vh';
+    s.style.setProperty('--x',(Math.random()*240-120)+'px');
+    s.style.setProperty('--y',(Math.random()*220-110)+'px');
+    fx.appendChild(s);
+    setTimeout(()=>s.remove(),900);
+  },i*28);
+}
+
+function addFloating(kind){
+  const el=document.createElement('div');
+  el.className=kind==='balloon'?'balloon':kind==='flower'?'floatingFlower':'floatingStar';
+  el.textContent=kind==='balloon'?'🎈':
+    kind==='flower'?['🌹','🌷','🌼','🌺','🌻'][Math.floor(Math.random()*5)]:
+    ['✦','✧','★'][Math.floor(Math.random()*3)];
+  el.style.left=Math.random()*100+'vw';
+  el.style.animationDuration=(8+Math.random()*5)+'s';
+  el.style.setProperty('--drift',(Math.random()*140-70)+'px');
+  el.style.setProperty('--rot',(Math.random()*24-12)+'deg');
+  document.getElementById('fx').appendChild(el);
+  setTimeout(()=>el.remove(),14000);
+}
+setInterval(()=>addFloating('balloon'),1500);
+setInterval(()=>addFloating('flower'),2800);
+setInterval(()=>addFloating('star'),2300);
+
+function playSong(){
+  const a=document.getElementById('song');
+  a.currentTime=0;
+  a.play().then(()=>{
+    const s=document.getElementById('songStatus');
+    if(s)s.textContent='🎵 Birthday song is playing';
+  }).catch(()=>{});
+}
+</script>
+</body>
+</html>
